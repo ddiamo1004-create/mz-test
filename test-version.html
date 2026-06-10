@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나의 AI 맞춤 일주일 코디네이터 (테스트 버전)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .glass:hover {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+  <div class="max-w-7xl mx-auto space-y-6">
+    <h1 class="text-3xl md:text-4xl font-bold text-center mb-8 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400 pt-4">
+      나의 AI 맞춤 일주일 코디네이터
+      <span class="block text-sm text-slate-400 mt-2 font-normal">(브라우저 단독 실행 테스트 버전)</span>
+    </h1>
+    
+    <!-- Weather Bar -->
+    <div class="glass rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between shadow-xl gap-4">
+      <div>
+        <h2 class="text-xl font-semibold">이번 주 날씨</h2>
+        <p class="text-sm text-slate-300">서울, 대한민국 (API 연동 시뮬레이션)</p>
+      </div>
+      <div class="flex gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
+        <div class="flex flex-col items-center justify-center bg-slate-800/50 p-3 rounded-xl min-w-[60px]">
+          <span class="text-sm text-slate-400">월</span><span class="text-2xl my-1">☀️</span><span class="text-sm font-medium">24°</span>
+        </div>
+        <div class="flex flex-col items-center justify-center bg-slate-800/50 p-3 rounded-xl min-w-[60px]">
+          <span class="text-sm text-slate-400">화</span><span class="text-2xl my-1">☁️</span><span class="text-sm font-medium">22°</span>
+        </div>
+        <div class="flex flex-col items-center justify-center bg-slate-800/50 p-3 rounded-xl min-w-[60px]">
+          <span class="text-sm text-slate-400">수</span><span class="text-2xl my-1">🌧️</span><span class="text-sm font-medium">20°</span>
+        </div>
+        <div class="flex flex-col items-center justify-center bg-slate-800/50 p-3 rounded-xl min-w-[60px]">
+          <span class="text-sm text-slate-400">목</span><span class="text-2xl my-1">☀️</span><span class="text-sm font-medium">25°</span>
+        </div>
+        <div class="flex flex-col items-center justify-center bg-slate-800/50 p-3 rounded-xl min-w-[60px]">
+          <span class="text-sm text-slate-400">금</span><span class="text-2xl my-1">☀️</span><span class="text-sm font-medium">26°</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Profile Zone -->
+      <div class="glass rounded-2xl p-6 shadow-xl flex flex-col transition-all">
+        <h2 class="text-xl font-semibold mb-4 text-blue-400 flex items-center gap-2">
+          <span>👤</span> Profile Zone
+        </h2>
+        <div class="space-y-5">
+          <div class="flex gap-4">
+            <div class="flex-1">
+              <label class="block text-sm text-slate-300 mb-1">키 (cm)</label>
+              <input type="number" placeholder="175" class="w-full bg-slate-800/50 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-blue-400 transition-colors">
+            </div>
+            <div class="flex-1">
+              <label class="block text-sm text-slate-300 mb-1">몸무게 (kg)</label>
+              <input type="number" placeholder="70" class="w-full bg-slate-800/50 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-blue-400 transition-colors">
+            </div>
+          </div>
+          
+          <div>
+            <label class="block text-sm text-slate-300 mb-2">체형 실루엣</label>
+            <div class="flex flex-wrap gap-2">
+              <span class="bg-blue-600 border border-blue-500 px-3 py-1.5 rounded-full text-xs cursor-pointer shadow-lg shadow-blue-500/20">역삼각형</span>
+              <span class="bg-slate-800 border border-slate-600 px-3 py-1.5 rounded-full text-xs cursor-pointer hover:bg-slate-700">모래시계형</span>
+              <span class="bg-slate-800 border border-slate-600 px-3 py-1.5 rounded-full text-xs cursor-pointer hover:bg-slate-700">직사각형</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm text-slate-300 mb-2">퍼스널 컬러</label>
+            <div class="flex flex-wrap gap-2">
+              <span class="bg-pink-500/20 text-pink-300 border border-pink-500/50 px-3 py-1.5 rounded-full text-xs cursor-pointer">봄 웜</span>
+              <span class="bg-slate-800 border border-slate-600 px-3 py-1.5 rounded-full text-xs cursor-pointer hover:bg-slate-700">여름 쿨</span>
+              <span class="bg-slate-800 border border-slate-600 px-3 py-1.5 rounded-full text-xs cursor-pointer hover:bg-slate-700">가을 웜</span>
+              <span class="bg-slate-800 border border-slate-600 px-3 py-1.5 rounded-full text-xs cursor-pointer hover:bg-slate-700">겨울 쿨</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Closet Zone -->
+      <div class="glass rounded-2xl p-6 shadow-xl flex flex-col transition-all">
+        <h2 class="text-xl font-semibold mb-4 text-emerald-400 flex items-center gap-2">
+          <span>👕</span> My Closet Zone
+        </h2>
+        
+        <div class="flex gap-2 mb-4 border-b border-slate-700 pb-2">
+          <button class="text-sm font-medium text-emerald-400 border-b-2 border-emerald-400 pb-1">상의</button>
+          <button class="text-sm font-medium text-slate-400 hover:text-slate-200 pb-1">하의</button>
+          <button class="text-sm font-medium text-slate-400 hover:text-slate-200 pb-1">아우터</button>
+        </div>
+
+        <div class="space-y-3 flex-1">
+          <div class="bg-slate-800/50 border border-slate-700 p-3 rounded-lg flex justify-between items-center group hover:bg-slate-800 transition-colors cursor-pointer">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl drop-shadow-md">👕</span>
+              <div>
+                <p class="text-sm font-medium">블랙 무지 반팔 티셔츠</p>
+                <p class="text-xs text-slate-400">#캐주얼 #출근룩</p>
+              </div>
+            </div>
+            <button class="text-red-400/50 text-xs group-hover:text-red-400 transition-colors">삭제</button>
+          </div>
+          <div class="bg-slate-800/50 border border-slate-700 p-3 rounded-lg flex justify-between items-center group hover:bg-slate-800 transition-colors cursor-pointer">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl drop-shadow-md">👔</span>
+              <div>
+                <p class="text-sm font-medium">화이트 옥스퍼드 셔츠</p>
+                <p class="text-xs text-slate-400">#출근룩 #데이트룩</p>
+              </div>
+            </div>
+            <button class="text-red-400/50 text-xs group-hover:text-red-400 transition-colors">삭제</button>
+          </div>
+        </div>
+        <button onclick="alert('데이터가 브라우저 LocalStorage에 저장되었습니다!')" class="w-full mt-4 bg-emerald-500/10 text-emerald-400 border border-emerald-500/50 py-2.5 rounded-lg text-sm font-medium transition-colors hover:bg-emerald-500/20 active:bg-emerald-500/30">
+          + 새 옷 등록하기
+        </button>
+      </div>
+
+      <!-- Result Zone -->
+      <div class="glass rounded-2xl p-6 shadow-xl flex flex-col transition-all">
+        <h2 class="text-xl font-semibold mb-4 text-purple-400 flex items-center gap-2">
+          <span>✨</span> Weekly TPO & AI Result
+        </h2>
+        <div class="flex-1 space-y-4">
+          
+          <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4 hover:border-purple-500/50 transition-colors relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-16 h-16 bg-purple-500/10 rounded-bl-full"></div>
+            <div class="flex justify-between items-start mb-2 relative">
+              <h3 class="font-medium text-blue-300">월요일 <span class="bg-blue-500/20 text-blue-300 text-[10px] px-2 py-0.5 rounded-md ml-2">출근룩</span></h3>
+              <button class="text-slate-400 hover:text-white transition-colors" onclick="alert('새로운 대체안(셔플)을 요청합니다!')" title="새로고침 (셔플)">🔁</button>
+            </div>
+            <div class="flex gap-2 mb-3">
+              <div class="bg-slate-900/50 p-2 rounded-lg text-2xl drop-shadow-lg">👔</div>
+              <div class="bg-slate-900/50 p-2 rounded-lg text-2xl drop-shadow-lg">👖</div>
+              <div class="bg-slate-900/50 p-2 rounded-lg text-2xl drop-shadow-lg">👞</div>
+            </div>
+            <p class="text-xs text-slate-300 bg-slate-900/80 p-3 rounded-lg border border-slate-700/50 leading-relaxed">
+              "화창한 월요일, 신뢰감을 주는 화이트 옥스퍼드 셔츠와 슬림핏 슬랙스를 매치해 깔끔한 비즈니스 캐주얼을 완성하세요."
+            </p>
+          </div>
+
+          <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4 hover:border-purple-500/50 transition-colors relative overflow-hidden opacity-50">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-medium text-slate-300">화요일 <span class="bg-slate-700 text-slate-400 text-[10px] px-2 py-0.5 rounded-md ml-2">캐주얼</span></h3>
+            </div>
+            <p class="text-xs text-slate-400 text-center py-4">
+              AI 코디 생성 대기중...
+            </p>
+          </div>
+
+        </div>
+        <button onclick="alert('Gemini API를 호출하여 전체 요일 코디를 생성합니다. (프리뷰 버전에서는 시뮬레이션만 작동합니다)')" class="w-full mt-4 bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-bold py-3.5 rounded-xl shadow-[0_0_15px_rgba(168,85,247,0.4)] hover:shadow-[0_0_25px_rgba(168,85,247,0.6)] transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+          AI 일주일 코디 생성하기 🚀
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
